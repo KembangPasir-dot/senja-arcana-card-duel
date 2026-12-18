@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENJA ARCANA — Duel of the Ember Court</title>
+<link rel="stylesheet" href="css/table-3d.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <div class="sun-disc"></div>
+  <svg class="palace-silhouette" viewBox="0 0 1280 420" preserveAspectRatio="none">
+    <path d="M0 420 L0 300 L70 300 L70 210 L95 160 L120 210 L120 320 L210 320 L210 240 L250 190 L290 240 L290 340 L400 340 L400 180 L430 120 L460 180 L460 350 L560 350 L560 260 L640 200 L720 260 L720 350 L820 350 L820 180 L850 120 L880 180 L880 340 L990 340 L990 240 L1030 190 L1070 240 L1070 320 L1160 320 L1160 210 L1185 160 L1210 210 L1210 300 L1280 300 L1280 420 Z"/>
+    <g class="palace-windows">
+      <circle cx="95" cy="250" r="7"/><circle cx="250" cy="285" r="7"/><circle cx="430" cy="230" r="8"/>
+      <circle cx="640" cy="290" r="9"/><circle cx="850" cy="230" r="8"/><circle cx="1030" cy="285" r="7"/>
+      <circle cx="1185" cy="250" r="7"/><circle cx="430" cy="300" r="6"/><circle cx="850" cy="300" r="6"/>
+    </g>
+  </svg>
+  <div id="embers"></div>
+  <div class="lantern lantern-left"></div>
+  <div class="lantern lantern-right"></div>
+</div>
+
+<main id="app">
+  <section id="screen-title" class="screen"></section>
+  <section id="screen-menu" class="screen hidden"></section>
+  <section id="screen-duel" class="screen hidden"></section>
+  <section id="screen-end" class="screen hidden"></section>
+</main>
+
+<div id="overlay-help" class="overlay hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<script src="js/data-cards.js"></script>
+<script src="js/data-campaign.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/state.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render-cards.js"></script>
+<script src="js/render-table.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

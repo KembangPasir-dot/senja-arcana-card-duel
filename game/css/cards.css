@@ -1,0 +1,95 @@
+/* SENJA ARCANA — gilded painterly cards, readable at a glance. */
+.card{
+  position:relative;width:132px;height:184px;border-radius:14px;flex:none;overflow:hidden;
+  border:3px solid #d9a441;color:#fff8ea;
+  box-shadow:0 14px 26px rgba(8,2,20,.68),inset 0 0 0 2px rgba(58,20,8,.85);
+  background:#2a1145;font-family:Georgia,serif;
+}
+.card::after{content:'';position:absolute;inset:0;border-radius:11px;pointer-events:none;
+  box-shadow:inset 0 0 0 2px rgba(255,230,160,.5),inset 0 -34px 44px rgba(10,2,24,.45)}
+.card-art{position:absolute;inset:0}
+.card-art svg{width:100%;height:100%;display:block}
+.card-frame-top{
+  position:absolute;left:0;right:0;top:0;padding:5px 7px 12px;z-index:3;
+  background:linear-gradient(180deg,rgba(24,6,38,.88),rgba(24,6,38,0));
+}
+.card-name{font-size:13.5px;font-weight:900;line-height:1.08;letter-spacing:.2px;color:#fff6dd;
+  text-shadow:0 2px 5px #000;padding-right:30px;min-height:29px}
+.card-faction{font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;color:#ffd9a0;font-weight:700}
+.card-cost{
+  position:absolute;right:6px;top:6px;z-index:4;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;
+  background:radial-gradient(circle at 34% 28%,#b8f4ff,#1e9ec7 55%,#0d4a7a);
+  border:2.5px solid #ffe9a8;box-shadow:0 4px 10px rgba(0,0,0,.6);text-shadow:0 2px 3px rgba(0,0,0,.7);
+}
+.card-ability{
+  position:absolute;left:7px;right:7px;bottom:30px;z-index:3;min-height:34px;
+  background:linear-gradient(180deg,rgba(46,16,66,.92),rgba(24,8,40,.94));
+  border:1.5px solid rgba(255,215,140,.75);border-radius:9px;padding:4px 7px;
+  font-size:11px;line-height:1.25;color:#ffeeda;text-align:center;
+}
+.card-ability b{color:#ffd76e}
+.card-stats{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-between;padding:0 6px 6px}
+.stat-orb{
+  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:21px;font-weight:900;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.8);
+  border:2.5px solid #ffe9a8;box-shadow:0 5px 12px rgba(0,0,0,.65);
+}
+.stat-attack{background:radial-gradient(circle at 34% 28%,#ffe9a8,#f0763a 55%,#9e2a12)}
+.stat-health{background:radial-gradient(circle at 34% 28%,#ffb3c2,#e83e5e 55%,#8e1230)}
+.stat-health.damaged{background:radial-gradient(circle at 34% 28%,#ff8a7a,#c71e1e 55%,#6e0d0d);color:#ffe1d6}
+.stat-attack.buffed{color:#d6ffb8}
+.card-key{
+  position:absolute;left:6px;top:40px;z-index:4;background:rgba(16,4,30,.85);color:#ffd76e;
+  border:1.5px solid #d9a441;border-radius:6px;font-size:11px;font-weight:900;padding:1px 6px;
+}
+.card.locked .card-art{filter:grayscale(.85) brightness(.55)}
+.lock-badge{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:4px;
+  align-items:center;justify-content:center;font-size:34px;color:#ffd76e;text-shadow:0 3px 8px #000}
+.lock-badge small{font-size:12px;font-weight:900;letter-spacing:1px}
+
+/* board minions stand upright on the tilted slab */
+.board-card{width:112px;height:156px;transform:translateZ(46px) rotateX(-13deg);transform-style:preserve-3d;
+  transition:transform .18s ease,box-shadow .18s ease}
+.board-card .card-name{font-size:11.5px;min-height:25px}
+.board-card .card-ability{font-size:9px;line-height:1.18;bottom:28px;min-height:26px;padding:3px 5px}
+.board-card .stat-orb{width:33px;height:33px;font-size:18px}
+.board-card .card-cost{width:28px;height:28px;font-size:16px}
+.board-card.can-attack{cursor:pointer;box-shadow:0 0 0 3px #7dff9a,0 16px 30px rgba(0,0,0,.7),0 0 26px rgba(90,255,140,.65)}
+.board-card.can-attack:hover{transform:translateZ(70px) rotateX(-8deg) translateY(-8px) scale(1.07)}
+.board-card.selected-attacker{box-shadow:0 0 0 4px #ffd76e,0 0 38px rgba(255,200,80,.95);transform:translateZ(84px) rotateX(-6deg) translateY(-12px) scale(1.1)}
+.board-card.targetable{cursor:pointer;box-shadow:0 0 0 3px #ff5e7a,0 0 30px rgba(255,70,110,.8)}
+.board-card.exhausted{filter:saturate(.55) brightness(.8)}
+.board-card.just-played{animation:card-slam .42s cubic-bezier(.2,1.6,.4,1)}
+@keyframes card-slam{0%{transform:translateZ(190px) rotateX(-38deg) scale(1.35);opacity:.4}
+  100%{transform:translateZ(46px) rotateX(-13deg) scale(1);opacity:1}}
+.board-card.lunging{animation:card-lunge .5s ease}
+@keyframes card-lunge{0%,100%{transform:translateZ(46px) rotateX(-13deg)}
+  45%{transform:translateZ(120px) rotateX(-4deg) translateY(var(--lunge-y,-34px)) scale(1.14)}}
+.board-card.dying{animation:card-die .55s ease forwards}
+@keyframes card-die{to{transform:translateZ(10px) rotateX(-52deg) scale(.7);opacity:0;filter:grayscale(1)}}
+.shield-ring{position:absolute;inset:-7px;border-radius:18px;border:3px solid rgba(140,230,255,.95);z-index:6;
+  box-shadow:0 0 20px rgba(120,220,255,.85),inset 0 0 22px rgba(120,220,255,.4);pointer-events:none}
+.poison-drip{position:absolute;right:8px;top:44px;z-index:6;font-size:17px;filter:drop-shadow(0 2px 3px #000)}
+.sleep-mark{position:absolute;left:8px;top:40px;z-index:6;font-size:16px;color:#b8d8ff;
+  text-shadow:0 2px 4px #000;font-weight:900}
+
+/* card backs: a gilded arcana sigil */
+.card-back{
+  width:62px;height:88px;border-radius:9px;flex:none;position:relative;overflow:hidden;
+  border:2.5px solid #d9a441;box-shadow:0 10px 18px rgba(8,2,20,.65);
+  background:
+    radial-gradient(circle at 50% 42%,rgba(255,215,110,.95) 0 13px,rgba(232,93,138,.85) 14px 24px,transparent 25px),
+    repeating-conic-gradient(from 0deg at 50% 42%,rgba(255,215,140,.28) 0 7deg,transparent 7deg 16deg),
+    linear-gradient(160deg,#5e1e7a,#2a0f4a 55%,#8e1e5e);
+}
+.card-back::after{content:'✦';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#2a0f33;font-size:24px;font-weight:900}
+.card-back.big{width:132px;height:184px;border-radius:14px}
+.card-back.big::after{font-size:52px}
+
+/* collection + title fan sizing */
+.collection-card{width:150px;height:210px}
+.title-fan-card{width:146px;height:205px;box-shadow:0 26px 44px rgba(8,2,20,.75)}
+.title-fan-card .card-name{font-size:16px}
+.title-fan-card .card-ability{font-size:12.5px}

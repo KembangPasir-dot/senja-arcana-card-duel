@@ -1,0 +1,61 @@
+/* SENJA ARCANA — the dense right-hand HUD rail and duel controls. */
+#hud-rail{
+  width:264px;flex:none;position:relative;z-index:6;padding:14px 14px 12px;
+  background:linear-gradient(180deg,rgba(34,10,58,.92),rgba(52,14,58,.94) 55%,rgba(74,20,50,.94));
+  border-left:3px solid #d9a441;box-shadow:-16px 0 38px rgba(8,2,20,.55);
+  display:flex;flex-direction:column;gap:10px;
+}
+.hud-brand{font-size:19px;font-weight:900;letter-spacing:2.5px;color:#ffd76e;text-align:center;
+  text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.hud-brand small{display:block;font-size:10.5px;letter-spacing:3.4px;color:#ffb8d0;font-weight:700;margin-top:2px}
+.hud-score-row{display:flex;gap:8px}
+.hud-stat{flex:1;background:rgba(16,4,32,.72);border:1.5px solid rgba(255,215,140,.55);border-radius:12px;
+  padding:6px 4px;text-align:center}
+.hud-stat .stat-label{font-size:9.5px;letter-spacing:2px;color:#ffb8d0;font-weight:900}
+.hud-stat .stat-value{font-size:24px;font-weight:900;color:#fff3d6;line-height:1.1}
+.hud-stat.combo-hot .stat-value{color:#7dff9a;text-shadow:0 0 14px rgba(90,255,140,.8)}
+.mana-block{background:rgba(16,4,32,.72);border:1.5px solid rgba(140,220,255,.5);border-radius:12px;padding:8px 10px}
+.mana-title{display:flex;justify-content:space-between;font-size:12px;font-weight:900;letter-spacing:1.6px;color:#b8ecff}
+.mana-title b{font-size:16px;color:#fff}
+.mana-crystals{display:flex;gap:3.5px;margin-top:6px;flex-wrap:wrap}
+.mana-crystal{width:16px;height:16px;transform:rotate(45deg);border-radius:5px;
+  border:2px solid rgba(184,236,255,.7);background:rgba(30,60,90,.65)}
+.mana-crystal.full{background:radial-gradient(circle at 34% 28%,#e8fbff,#38c7f0 58%,#0d6ea8);
+  box-shadow:0 0 12px rgba(80,210,255,.9)}
+.turn-banner{text-align:center;font-size:16px;font-weight:900;letter-spacing:1.4px;padding:8px 4px;border-radius:12px;
+  background:linear-gradient(90deg,#8e1e5e,#e85d3a,#8e1e5e);color:#fff6dd;border:2px solid #ffd76e;
+  text-shadow:0 2px 5px rgba(0,0,0,.7)}
+.turn-banner.enemy-turn{background:linear-gradient(90deg,#1e2a6e,#5e1e8e,#1e2a6e)}
+#action-log{flex:1;overflow:hidden;background:rgba(12,3,26,.78);border:1.5px solid rgba(255,215,140,.4);
+  border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.5;color:#ffeeda}
+#action-log .log-title{font-size:10px;letter-spacing:2.6px;color:#ffd76e;font-weight:900;margin-bottom:5px}
+#action-log p{border-bottom:1px solid rgba(255,215,140,.14);padding:2.5px 0}
+#action-log b{color:#ffd76e}
+#action-log .log-bad{color:#ff9ab0}
+#action-log .log-good{color:#a8ffb8}
+.duel-buttons{display:flex;flex-direction:column;gap:8px}
+.btn{
+  font-family:Georgia,serif;font-weight:900;letter-spacing:1.2px;cursor:pointer;color:#2a1408;
+  background:linear-gradient(180deg,#ffe9a8,#ffb347 55%,#e87a2a);border:2.5px solid #8a5a12;border-radius:13px;
+  padding:12px 16px;font-size:17px;box-shadow:0 7px 0 #7a3c0d,0 14px 24px rgba(0,0,0,.5);
+  transition:transform .1s ease,box-shadow .1s ease,filter .1s ease;text-align:center;
+}
+.btn:hover{filter:brightness(1.09);transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #7a3c0d}
+.btn:disabled{filter:grayscale(.7) brightness(.75);cursor:default;transform:none}
+.btn-teal{background:linear-gradient(180deg,#b8f4e8,#2ac7a8 55%,#0d7a6e);border-color:#0d4a42;color:#042a26;
+  box-shadow:0 7px 0 #083a34,0 14px 24px rgba(0,0,0,.5)}
+.btn-magenta{background:linear-gradient(180deg,#ffb8d8,#e85d9a 55%,#a81e62);border-color:#6e0d42;color:#fff6fb;
+  box-shadow:0 7px 0 #5e0a38,0 14px 24px rgba(0,0,0,.5);text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.btn-ghost{background:rgba(24,8,44,.82);color:#ffd9a0;border-color:rgba(255,215,140,.7);
+  box-shadow:0 5px 0 rgba(10,2,24,.8);font-size:14px;padding:9px 12px}
+.hud-small-row{display:flex;gap:8px}
+.hud-small-row .btn{flex:1}
+#toast{
+  position:fixed;left:50%;top:88px;transform:translateX(-50%);z-index:90;pointer-events:none;
+  background:linear-gradient(180deg,rgba(52,14,66,.96),rgba(30,8,48,.96));color:#ffeeda;
+  border:2px solid #ffd76e;border-radius:14px;padding:11px 22px;font-size:19px;font-weight:900;
+  letter-spacing:.6px;box-shadow:0 16px 36px rgba(0,0,0,.65);text-align:center;max-width:760px;
+}
+.progress-bar{height:13px;border-radius:8px;background:rgba(12,3,26,.85);border:1.5px solid rgba(255,215,140,.55);overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#2ac7a8,#7dff9a,#ffd76e);border-radius:8px;transition:width .4s ease}
